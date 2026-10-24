@@ -59,7 +59,9 @@ CACHE_DIR = Path.home() / ".cache" / "perf_compare_cli"
 def get_data(url):
     """Fetch data from URL with retry logic."""
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36"
+        # Treeherder rejects this tool's former spoofed Chrome 111 agent with
+        # HTTP 406; identify the client instead.
+        "User-Agent": "perfcompare-new-stats (+https://github.com/dpalmeiro/perfcompare-new-stats)"
     }
     response = requests.get(url, headers=headers)
     if response.status_code == 200:
